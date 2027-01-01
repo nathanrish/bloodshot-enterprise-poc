@@ -1,0 +1,18 @@
+# Example brand kit / template metadata
+
+```json
+{
+  "id": "default-v1",
+  "materials": {
+    "ceramic_glaze": { "roughness": 0.4, "clearcoat": 0.36 }
+  },
+  "lighting": {
+    "key_intensity": 1.0,
+    "key_width": 4.8
+  },
+  "camera": {
+    "focal_mm": 50,
+    "stop": 2.8
+  }
+}
+```
