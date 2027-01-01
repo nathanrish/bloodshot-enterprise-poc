@@ -6,13 +6,21 @@ on:
   pull_request:
 
 jobs:
-  lint-and-docs:
+  test-and-build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check markdown
-        run: |
-          echo "Markdown and structure checks go here"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build
       - name: Validate docker-compose
-        run: |
-          docker compose -f infra/docker-compose.yml config
+        run: docker compose -f infra/docker-compose.yml config

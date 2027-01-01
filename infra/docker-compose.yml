@@ -1,39 +1,8 @@
 services:
-  postgres:
-    image: postgres:16-alpine
+  portal:
+    build: ..
+    ports:
+      - "3000:3000"
     environment:
-      POSTGRES_DB: bloodshot_poc
-      POSTGRES_USER: poc
-      POSTGRES_PASSWORD: poc
-    ports:
-      - "5432:5432"
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-
-  orchestrator:
-    build: ../services/orchestrator
-    ports:
-      - "8080:8080"
-    depends_on:
-      - postgres
-    environment:
-      DATABASE_URL: postgres://poc:poc@postgres:5432/bloodshot_poc
-
-  agent:
-    build: ../services/agent
-    ports:
-      - "8081:8081"
-    environment:
-      BLOODSHOT_SKILL_PATH: /skills/bloodshot/SKILL.md
-
-  build:
-    build: ../services/build
-    ports:
-      - "8082:8082"
-    # Mount Bloodshot checkout and toolchain cache as needed
-    volumes:
-      - bloodshot-cache:/cache
-
-volumes:
-  pgdata:
-  bloodshot-cache:
+      PORT: "3000"
+      NODE_ENV: production

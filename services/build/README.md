@@ -1,9 +1,5 @@
 # Build & Verify Service
 
-Wraps the Bloodshot CLI:
-- `setup` (pinned toolchain)
-- `build <film>`
-- `verify <film>`
-- `still` with `--set`
+Implemented in `lib/verify.ts` and `lib/renderer.ts`.
 
-Returns structured verifier reports and still paths.
+Checks film source structure, `FilmParams` ranges, duration, aspect, and flash constraints. Returns a structured verifier report. Key stills are rendered from the same parameters the farm hashes.

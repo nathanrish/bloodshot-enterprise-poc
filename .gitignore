@@ -6,6 +6,8 @@
 
 # Dependencies / builds
 node_modules/
+.next/
+out/
 __pycache__/
 *.pyc
 target/
@@ -14,8 +16,18 @@ build/
 
 # Secrets
 .env
+.env.local
 *.local
 
 # Bloodshot / toolchain caches
 .toolchain/
 bloodshot-cache/
+
+# Local job store
+.data/
+
+# TypeScript
+*.tsbuildinfo
+
+# Vercel
+.vercel

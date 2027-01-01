@@ -1,41 +1,54 @@
 # Bloodshot Enterprise POC
 
-Enterprise-grade proof-of-concept architecture and scaffolding for agent-driven, deterministic film production using [Bloodshot](https://github.com/anomalyco/bloodshot) (from the OpenCode / Anomaly team).
+Working prototype of an enterprise control plane for agent-driven, deterministic film production using [Bloodshot](https://github.com/anomalyco/bloodshot).
 
-## Goals
-- Turn a structured brief into a governed, reproducible short film or product visualization.
-- Leverage Bloodshot’s pure-function model (`t_ns → Frame`), tiny binaries (~5 MB), independent deterministic frames, CPU verifier, and agent skill.
-- Provide the control plane, policy gates, audit trail, and render farm patterns needed for enterprise use.
+## What this prototype does
 
-## Status
-Architecture + scaffolding (option 1). Ready for local development and incremental implementation of the local working POC.
+A brand reviewer can:
 
-## Quick Start
+1. Submit a structured brief (product, intent, duration, aspect, brand kit).
+2. Let the agent emit Bloodshot-style source and `FilmParams`.
+3. Fail closed on verification and brand policy.
+4. Review deterministic key stills and change glaze, lighting, and camera.
+5. Approve the look, run a four-worker farm, and inspect the audit trail.
+
+The hosted app uses a deterministic CPU preview renderer so the loop works on Vercel. Film source, parameter contracts, policy gates, farm digests, and provenance follow the architecture in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Native Bloodshot compile/render stays a local or farm concern; this prototype proves the control plane.
+
+## Quick start
+
 ```bash
-# Clone and enter
-git clone https://github.com/nathanrish/bloodshot-enterprise-poc.git
-cd bloodshot-enterprise-poc
-
-# Bring up the local control plane (after filling in secrets)
-docker compose -f infra/docker-compose.yml up
+npm install
+npm run dev
 ```
 
-See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the full design and [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) for the next steps.
+Open [http://localhost:3000](http://localhost:3000). Demo jobs:
 
-## Repository Layout
+- `/jobs/job_celadon_demo`
+- `/jobs/job_bottle_demo`
+
+```bash
+npm test
+npm run build
+```
+
+## Hosted prototype
+
+The production portal is a Next.js app. Job state is held in the serverless instance and mirrored in the browser so a review session survives instance hops. Deploy with Vercel from the repository root.
+
+## Repository layout
+
 ```
 .
+├── app/                   # Portal pages and API routes
+├── components/            # Brief form, still review, job workspace
+├── lib/                   # Agent, verifier, policy, renderer, farm, audit
 ├── docs/                  # Architecture, data model, agent contracts
-├── services/
-│   ├── agent/             # Agent service (OpenCode / Claude style)
-│   ├── build/             # Bloodshot build + verify wrapper
-│   ├── orchestrator/      # Job workflow (Temporal-compatible)
-│   └── portal/            # Request + approval UI scaffold
-├── infra/                 # docker-compose, k8s sketches
-├── templates/             # Brand kits and example FilmParams
-├── scripts/               # Helper scripts
-└── .github/workflows/     # CI skeleton
+├── services/              # Service notes for the original control-plane split
+├── templates/             # Brand kits
+├── tests/                 # Pipeline tests
+└── infra/                 # Local container compose
 ```
 
 ## License
-MIT (scaffolding). Bloodshot itself is MIT.
+
+MIT (scaffolding and prototype). Bloodshot itself is MIT.
