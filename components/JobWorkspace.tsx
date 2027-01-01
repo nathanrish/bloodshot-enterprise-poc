@@ -194,8 +194,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             />
           </div>
           <p className="muted" style={{ marginTop: 10 }}>
-            Preview is a deterministic CPU still of the same FilmParams the farm will hash.
-            Changing glaze or lighting updates the frame immediately.
+            Preview is a Three.js WebGPU scene shaded with TSL. FilmParams drive glaze, lighting,
+            and camera. Changing a slider redraws the still immediately.
           </p>
           <div className="actions" style={{ marginTop: 16 }}>
             <button
