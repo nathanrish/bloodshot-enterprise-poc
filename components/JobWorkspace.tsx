@@ -194,8 +194,8 @@ export function JobWorkspace({ jobId }: { jobId: string }) {
             />
           </div>
           <p className="muted" style={{ marginTop: 10 }}>
-            Preview is a Three.js WebGPU scene shaded with TSL. FilmParams drive glaze, lighting,
-            and camera. Changing a slider redraws the still immediately.
+            Live WebGPU preview. Play the shot, drag to orbit, and change FilmParams while the
+            frame is moving. A compute pass bakes the surface look before each shaded frame.
           </p>
           <div className="actions" style={{ marginTop: 16 }}>
             <button

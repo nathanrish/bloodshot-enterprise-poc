@@ -9,13 +9,36 @@ import { PRODUCTS } from "@/lib/types";
 const DEFAULT_INTENT =
   "Matte black ceramic bottle on wooden table, slow orbit, soft studio lighting";
 
-export function BriefForm() {
+export function BriefForm({
+  onPreviewChange,
+}: {
+  onPreviewChange?: (next: {
+    productId: ProductId;
+    duration: number;
+    aspect: AspectRatio;
+    logo: boolean;
+  }) => void;
+}) {
   const router = useRouter();
   const [productId, setProductId] = useState<ProductId>("bottle-001");
   const [intent, setIntent] = useState(DEFAULT_INTENT);
   const [duration, setDuration] = useState(5);
   const [aspect, setAspect] = useState<AspectRatio>("16:9");
   const [logo, setLogo] = useState(true);
+
+  function publish(
+    nextProduct = productId,
+    nextDuration = duration,
+    nextAspect = aspect,
+    nextLogo = logo,
+  ) {
+    onPreviewChange?.({
+      productId: nextProduct,
+      duration: nextDuration,
+      aspect: nextAspect,
+      logo: nextLogo,
+    });
+  }
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -60,6 +83,7 @@ export function BriefForm() {
             const next = event.target.value as ProductId;
             setProductId(next);
             setIntent(PRODUCTS[next].blurb);
+            publish(next, duration, aspect, logo);
           }}
         >
           {Object.entries(PRODUCTS).map(([id, product]) => (
@@ -76,12 +100,23 @@ export function BriefForm() {
           min={1}
           max={12}
           value={duration}
-          onChange={(event) => setDuration(Number(event.target.value))}
+          onChange={(event) => {
+            const next = Number(event.target.value);
+            setDuration(next);
+            publish(productId, next, aspect, logo);
+          }}
         />
       </label>
       <label>
         Aspect
-        <select value={aspect} onChange={(event) => setAspect(event.target.value as AspectRatio)}>
+        <select
+          value={aspect}
+          onChange={(event) => {
+            const next = event.target.value as AspectRatio;
+            setAspect(next);
+            publish(productId, duration, next, logo);
+          }}
+        >
           <option value="16:9">16:9</option>
           <option value="9:16">9:16</option>
           <option value="1:1">1:1</option>
@@ -97,7 +132,14 @@ export function BriefForm() {
       </label>
       <div className="full checks">
         <label>
-          <input type="checkbox" checked={logo} onChange={(event) => setLogo(event.target.checked)} />
+          <input
+            type="checkbox"
+            checked={logo}
+            onChange={(event) => {
+              setLogo(event.target.checked);
+              publish(productId, duration, aspect, event.target.checked);
+            }}
+          />
           Require logo
         </label>
         <label>

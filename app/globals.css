@@ -265,6 +265,38 @@ textarea {
 
 .still-stage {
   position: relative;
+  cursor: grab;
+  touch-action: none;
+}
+
+.still-stage:active {
+  cursor: grabbing;
+}
+
+.still-player,
+.hero-preview {
+  display: grid;
+  gap: 10px;
+}
+
+.hero-preview {
+  margin-top: 22px;
+}
+
+.transport {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.transport input[type="range"] {
+  padding: 0;
+}
+
+.transport-hint {
+  margin: 0;
+  font-size: 13px;
 }
 
 .still-canvas {

@@ -12,7 +12,7 @@ A brand reviewer can:
 4. Review deterministic key stills and change glaze, lighting, and camera.
 5. Approve the look, run a four-worker farm, and inspect the audit trail.
 
-The portal preview uses Three.js with a WebGPU renderer and TSL node materials. FilmParams drive glaze, lighting, and camera in the browser. The server still hashes deterministic farm digests. Film source, parameter contracts, policy gates, and provenance follow the architecture in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Native Bloodshot compile/render stays a local or farm concern; this prototype proves the control plane.
+The portal preview uses Three.js with a WebGPU renderer and TSL node materials. The homepage and job pages play the shot live: orbit, dolly, scrub, and FilmParams updates. On WebGPU, a compute pass bakes the surface look and a bloom pipeline finishes the frame. The server still hashes deterministic farm digests. Film source, parameter contracts, policy gates, and provenance follow the architecture in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md). Native Bloodshot compile/render stays a local or farm concern; this prototype proves the control plane.
 
 ## Quick start
 
