@@ -1,11 +1,7 @@
 # Agent Service
 
-Accepts a structured brief and returns Bloodshot source that passes verification.
+Implemented in `lib/agent.ts`.
 
-## Local run
-```bash
-cd services/agent
-# (implement in Phase 1)
-```
+Accepts a structured brief and returns Bloodshot-style source plus `FilmParams` that the verifier can check.
 
 See `docs/AGENT_CONTRACT.md`.

@@ -1,18 +1,25 @@
-# Example brand kit / template metadata
-
-```json
 {
   "id": "default-v1",
+  "name": "House celadon",
   "materials": {
-    "ceramic_glaze": { "roughness": 0.4, "clearcoat": 0.36 }
+    "ceramic_glaze": { "roughness": 0.4, "clearcoat": 0.36, "glaze": 0.215 }
   },
   "lighting": {
     "key_intensity": 1.0,
-    "key_width": 4.8
+    "key_width": 4.8,
+    "key_x": -2.85,
+    "fill_intensity": 0.42
   },
   "camera": {
     "focal_mm": 50,
-    "stop": 2.8
+    "stop": 2.8,
+    "orbit_deg": 18
+  },
+  "policy": {
+    "max_duration_sec": 12,
+    "allowed_aspects": ["16:9", "9:16", "1:1"],
+    "require_logo_when_listed": true,
+    "max_loudness_lufs": -14,
+    "forbid_flash": true
   }
 }
-```
